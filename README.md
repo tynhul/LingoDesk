@@ -1,12 +1,36 @@
 # LingoDesk · 英语精读工作台
 
-一个独立的 Windows 桌面英语学习应用。参考精读学习流程，内置三篇原创短文和配套练习。全部学习数据保存在本机。
+An English intensive reading desktop app for Windows. Practice listening, reading, vocabulary and shadowing in one local workspace.
 
-## 运行
+面向 Windows 的英语精读桌面应用。通过听力预习、原文精读、语块解析、理解练习和跟读背诵，建立日常学习习惯。
 
-便携版位于 `release/LingoDesk-win-x64/LingoDesk.exe`（目录名随系统架构变化）。保留整个目录即可运行，无需安装 Node.js。
+**[下载 Windows x64 便携版 / Download](https://github.com/tynhul/LingoDesk/releases/latest)**
 
-开发运行需要 Node.js 22.12 或更新版本。在本目录执行：
+![LingoDesk 精读工作台截图](docs/reading-workspace.png)
+
+## 功能 Features
+
+- **精读 Reading** · 逐句朗读、译文切换、点击查词和学习笔记。
+- **听说 Listening & shadowing** · 调整语速、逐句跟读、隐藏原句复述。
+- **练习 Practice** · 语块例句、理解题和每日学习打卡。
+- **生词 Vocabulary** · 收藏单词，按日期复习，记录学习进度。
+- **导入 Import** · 粘贴英文文本，或导入 UTF-8 TXT / Markdown 文件。
+- **可选 AI Optional AI** · 配置兼容 Chat Completions 的服务，主动请求句子结构、译文和语块讲解。
+
+内置三篇原创短文及配套练习。学习数据保存在本机，基础功能无需账号。
+
+## 安装与使用 Quick start
+
+1. 从 [Releases](https://github.com/tynhul/LingoDesk/releases/latest) 下载 `LingoDesk-win-x64.zip`。
+2. 解压整个文件夹，运行 `LingoDesk.exe`。程序依赖同目录中的文件。
+3. 在「今日精读」选择听力预习，随后完成精读、理解练习和跟读。
+4. 在「课程书架」选择其他文章或导入自己的材料。
+
+朗读使用 Windows 系统语音。建议在 Windows 设置中安装英语语音。未收录的单词可以手动填写释义。
+
+## 开发 Development
+
+需要 Node.js 22.12 或更新版本。在项目目录运行
 
 ```powershell
 npm.cmd ci
@@ -14,29 +38,19 @@ node node_modules/electron/install.js
 npm.cmd start
 ```
 
-制作 Windows 便携版：
+运行测试并制作 Windows 便携版
 
 ```powershell
+npm.cmd test
 npm.cmd run package
 ```
 
-如果输出目录已存在，请先移走旧版。运行测试使用 `npm.cmd test`。
+便携版输出至 `release/LingoDesk-win-x64/`。输出目录已存在时，需先移走旧版。
 
-## 学习流程
+## 数据与隐私 Privacy
 
-1. 在今日精读中进入听力预习，播放全文并完成预习。
-2. 精读原文，点击单词查看本地词库释义，或手动输入释义后收藏。可显示示例文章译文。
-3. 查看语块例句，完成理解题，再逐句跟读和隐藏原句复述。
-4. 完成四项任务后自动记录打卡。生词本支持按日期复习，学习记录可导出 JSON 备份。
-5. 在课程书架导入 UTF-8 TXT / Markdown 或粘贴文章。导入文章提供朗读和逐句练习，译文、语块和理解题需要自行处理。
-6. 点击句子右侧的星形按钮进入逐句解析。先在「AI 设置」填写兼容 Chat Completions 的服务地址、模型和所需密钥。点击请求后才会发送句子与问题，服务可能收费。
+学习数据保存在 Electron 用户数据目录的 `learning-data.json` 中。可在「学习记录」导出 JSON 备份。Windows 通常将数据放在 `%APPDATA%\LingoDesk\`。
 
-## 数据与朗读
+AI 功能需要自行配置服务地址、模型和所需密钥。密钥使用系统加密保存。仅在主动请求解析时，句子和问题才会发送到配置的服务，服务可能收费。
 
-数据保存在 Electron 的用户数据目录下的 `learning-data.json`。Windows 通常位于 `%APPDATA%\lingodesk`，实际目录由 Electron 决定。导出备份可保留学习记录。
-
-朗读使用 Windows 系统语音，优先选择已安装的英语语音。请在 Windows 语音设置中安装英语语音以获得合适的发音。词库为内置小型离线词表，未收录词语可手动填写释义。AI 为可选功能，密钥通过 Electron 的系统加密功能保存。未配置时不会发送学习内容。
-
-## 内容
-
-示例文章、译文和题目为本项目原创。导入时请使用你有权使用的材料。
+导入文章请使用你有权使用的材料。
