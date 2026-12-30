@@ -1,0 +1,15 @@
+{
+  "name": "lingodesk",
+  "version": "1.0.0",
+  "description": "本地英语精读学习工作台",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "electron": "39.2.7"
+  }
+}
